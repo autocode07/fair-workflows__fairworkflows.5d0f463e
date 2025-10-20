@@ -81,7 +81,14 @@ class RdfWrapper:
         self-reference subject. Else remove only attributes with the object
         matching the `object` arg.
         """
-        self._rdf.remove((self.self_ref, predicate, object))
+        if object is None:
+            # Remove all triples with self.self_ref as subject and given predicate
+            self._rdf.remove((self.self_ref, predicate, None))
+        else:
+            # Remove only the specific triple with matching subject, predicate, and object
+            self._rdf.remove((self.self_ref, predicate, object))
+    
+        self._is_modified = True
 
     def shacl_validate(self, shaclfile=str(ROOT_DIR / 'shacl/plex-shapes.ttl')):
         sg = rdflib.Graph()
