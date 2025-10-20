@@ -236,10 +236,23 @@ def replace_in_rdf(rdf: rdflib.Graph, oldvalue, newvalue):
     """
     Replace subjects or objects of oldvalue with newvalue
     """
+    # Collect triples that need to be replaced to avoid modifying graph during iteration
+    triples_to_remove = []
+    triples_to_add = []
+    
     for s, p, o in rdf:
-        if s == oldvalue:
-            rdf.remove((s, p, o))
-            rdf.add((newvalue, p, o))
-        elif o == oldvalue:
-            rdf.remove((s, p, o))
-            rdf.add((s, p, newvalue))
+        new_s = newvalue if s == oldvalue else s
+        new_p = newvalue if p == oldvalue else p
+        new_o = newvalue if o == oldvalue else o
+        
+        # If any part of the triple was replaced, we need to update it
+        if new_s != s or new_p != p or new_o != o:
+            triples_to_remove.append((s, p, o))
+            triples_to_add.append((new_s, new_p, new_o))
+    
+    # Remove old triples and add new ones
+    for triple in triples_to_remove:
+        rdf.remove(triple)
+    
+    for triple in triples_to_add:
+        rdf.add(triple)
