@@ -95,7 +95,8 @@ class RdfWrapper:
         """
         Replace any subjects or objects referring directly to the rdf uri, with a blank node
         """
-        replace_in_rdf(self._rdf, oldvalue=rdflib.URIRef(self.uri), newvalue=self.self_ref)
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def from_rdf(cls, rdf: rdflib.Graph, uri: str, fetch_references: bool = False,
