@@ -34,6 +34,7 @@ class RdfWrapper:
     def add_triple(self, s, p, o):
         """ Add any general triple to the rdf i.e. that does not have the self_ref (step, or plan) as subject """
         self._rdf.add((s, p, o))
+        self._is_modified = True
 
     def get_attribute(self, predicate, return_list=False):
         """Get attribute.
